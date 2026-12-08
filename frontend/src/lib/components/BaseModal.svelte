@@ -1,9 +1,12 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
+
   interface Props {
     id: string;
     title: string;
+    children?: Snippet;
   }
-  let { id, title }: Props = $props();
+  let { id, title, children }: Props = $props();
   let dialog: HTMLDialogElement | undefined = $state();
 
   export function open() {
@@ -30,8 +33,8 @@
   }}
 >
   <div class="w-full max-w-xl bg-slate-50 p-4">
-    <div data-header class="flex items-center justify-between gap-2">
-      <div>{title}</div>
+    <div id="{title}_modal_header" class="flex items-center justify-between gap-2">
+      <h2 class="font-semibold">{title}</h2>
       <button
         type="button"
         class="flex size-8 items-center justify-center rounded-full bg-transparent p-1 text-center text-xl hover:cursor-pointer hover:bg-slate-950/15"
@@ -42,7 +45,9 @@
         &times;
       </button>
     </div>
-    <div data-body></div>
-    <div data-footer></div>
+    <div id="{title}_modal_body">
+      {@render children?.()}
+    </div>
+    <div id="{title}_modal_footer"></div>
   </div>
 </dialog>
